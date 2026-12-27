@@ -3,44 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio Profesional | Jorge Serrano Valencia</title>
+    <title>Jorge Serrano Valencia | Analista QA Funcional y Automatizador</title>
+    <meta name="description" content="Analista Programador con 5 años de experiencia en Quality Assurance: pruebas funcionales, automatización web (Selenium, Cucumber, Playwright), certificación de APIs e IA aplicada a QA.">
+    <meta name="theme-color" content="#1e293b">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jorge Serrano Valencia | Analista QA Funcional y Automatizador">
+    <meta property="og:description" content="Portafolio de QA: automatización de pruebas, certificación de APIs y proyectos con IA.">
+    <meta property="og:url" content="https://joserva2020.github.io/portafolio-cv/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%2360a5fa'%3EJS%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Professional Slate & Blue -->
-    <!-- Application Structure Plan: The SPA is structured as an interactive portfolio with a top navigation bar (Perfil, Experiencia, Competencias, Educación) for non-linear exploration. The key sections are: a professional profile summary, an interactive competency section featuring a radar chart for a high-level skill overview and detailed cards, an interactive vertical timeline for work experience where users click to expand details, and a clear section for education/certifications. This structure was chosen to transform the static CV into an engaging narrative of professional growth, allowing recruiters to quickly assess key strengths (via the chart) and dive deep into experience (via the interactive timeline), which is more effective than a traditional linear document. -->
-    <!-- Visualization & Content Choices: 1. Professional Experience -> Goal: Show career progression -> Viz: Interactive vertical timeline (HTML/CSS/JS) -> Interaction: Click on a job title to expand/collapse its details -> Justification: More engaging than a list, prevents information overload, and visually represents growth. 2. Technical Skills -> Goal: Quickly communicate technical strengths -> Viz: Radar Chart (Chart.js) for skill categories + Categorized Cards (HTML/CSS) for specific technologies -> Interaction: Chart is for at-a-glance understanding -> Justification: The radar chart provides a memorable, data-driven visual summary, while the cards provide the specific keywords recruiters search for. 3. Education/Certs -> Goal: Inform -> Viz: Simple cards with icons (HTML/CSS/Unicode) -> Interaction: None -> Justification: Clear, simple presentation for factual data. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
         }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 350px;
-            max-height: 400px;
-        }
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 400px;
-            }
-        }
+        /* Acordeón de la línea de tiempo: anima la altura real del contenido, sin recortes */
         .timeline-item-content {
-            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
-            max-height: 0;
+            display: grid;
+            grid-template-rows: 0fr;
             opacity: 0;
+            transition: grid-template-rows 0.4s ease, opacity 0.4s ease;
+        }
+        .timeline-item-content > div {
             overflow: hidden;
         }
         .timeline-item-content.open {
-            max-height: 500px;
+            grid-template-rows: 1fr;
             opacity: 1;
+        }
+        .timeline-chevron {
+            transition: transform 0.3s ease;
+        }
+        [aria-expanded="true"] .timeline-chevron {
+            transform: rotate(180deg);
+        }
+        .nav-link.active {
+            color: #fff;
+            background-color: #334155;
         }
     </style>
 </head>
@@ -49,216 +51,336 @@
     <header class="bg-slate-800 text-white sticky top-0 z-50 shadow-md">
         <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <div class="flex-shrink-0">
-                    <h1 class="text-xl font-bold">Jorge Serrano Valencia</h1>
+                <a href="#perfil" class="text-lg sm:text-xl font-bold">Jorge Serrano Valencia</a>
+                <div class="hidden md:flex items-baseline space-x-1">
+                    <a href="#perfil" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Perfil</a>
+                    <a href="#competencias" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Competencias</a>
+                    <a href="#proyectos" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Proyectos</a>
+                    <a href="#experiencia" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Experiencia</a>
+                    <a href="#educacion" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Educación</a>
+                    <a href="#contacto" class="ml-2 px-4 py-2 rounded-md text-sm font-semibold bg-blue-600 hover:bg-blue-500">Contacto</a>
                 </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#perfil" class="px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Perfil</a>
-                        <a href="#competencias" class="px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Competencias</a>
-                        <a href="#experiencia" class="px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Experiencia</a>
-                        <a href="#educacion" class="px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-700">Educación</a>
-                    </div>
-                </div>
+                <button id="menu-toggle" class="md:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-700" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="block text-2xl leading-none">☰</span>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-1">
+                <a href="#perfil" class="block px-3 py-2 rounded-md text-base text-slate-300 hover:text-white hover:bg-slate-700">Perfil</a>
+                <a href="#competencias" class="block px-3 py-2 rounded-md text-base text-slate-300 hover:text-white hover:bg-slate-700">Competencias</a>
+                <a href="#proyectos" class="block px-3 py-2 rounded-md text-base text-slate-300 hover:text-white hover:bg-slate-700">Proyectos</a>
+                <a href="#experiencia" class="block px-3 py-2 rounded-md text-base text-slate-300 hover:text-white hover:bg-slate-700">Experiencia</a>
+                <a href="#educacion" class="block px-3 py-2 rounded-md text-base text-slate-300 hover:text-white hover:bg-slate-700">Educación</a>
+                <a href="#contacto" class="block px-3 py-2 rounded-md text-base text-slate-300 hover:text-white hover:bg-slate-700">Contacto</a>
             </div>
         </nav>
     </header>
 
     <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
 
-        <section id="perfil" class="mb-16 scroll-mt-24">
-            <div class="text-center bg-white p-8 rounded-xl shadow-lg border border-slate-200">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Analista Programador especialista en QA y Automatización</h2>
-                <p class="max-w-3xl mx-auto text-slate-600 mb-6">
-                    Analista Programador con más de 4 años de experiencia en el ciclo de vida de TI, especializándome en Quality Assurance (QA) Funcional y Automatización. Sólida experiencia en el diseño y ejecución de planes de prueba, desarrollo de proyectos de automatización con Selenium y Cucumber, y gestión de incidencias en entornos de alta exigencia para el sector financiero y de seguros. Busco aplicar mis conocimientos en metodologías ágiles para asegurar la máxima calidad del software y optimizar los procesos de desarrollo.
-                </p>
-                <div class="flex justify-center items-center space-x-6 text-sm text-slate-500">
-                    <span class="flex items-center">
-                        <span class="mr-2">📞</span> (56) 93063576
-                    </span>
-                    <span class="flex items-center">
-                        <span class="mr-2"✉️</span> jorgeserran@gmail.com
-                    </span>
-                    <span class="flex items-center">
-                        <span class="mr-2">📍</span> Comuna de Santiago, Chile
-                    </span>
+        <section id="perfil" class="mb-20 scroll-mt-24">
+            <div class="bg-white p-6 sm:p-10 rounded-xl shadow-lg border border-slate-200">
+                <div class="grid lg:grid-cols-3 gap-10 items-center">
+                    <div class="lg:col-span-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1 mb-4">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Analista QA Funcional en TicMoAI
+                        </span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">Analista Programador | QA Funcional y Automatizador</h2>
+                        <p class="text-blue-600 font-medium mb-5">Pruebas funcionales · Automatización web · Certificación de APIs · IA aplicada a QA</p>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Analista Programador con 5 años de experiencia en TI, especializado en Quality Assurance y automatización de pruebas web para los sectores financiero, seguros y retail. Diseño planes de prueba y matrices de casos, ejecuto pruebas funcionales, de regresión e integración, certifico APIs REST y construyo frameworks de automatización con Selenium, Cucumber y Playwright. Certificado en Scrum Foundation y con el curso ISTQB Foundation Level completado.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <a href="CV_Jorge_Serrano_Valencia.pdf" download class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-500 shadow">
+                                ⬇ Descargar CV
+                            </a>
+                            <a href="#proyectos" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-800 text-white font-semibold hover:bg-slate-700">
+                                Ver proyectos
+                            </a>
+                            <a href="https://github.com/Joserva2020" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 font-semibold hover:bg-slate-50">
+                                GitHub ↗
+                            </a>
+                        </div>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
+                            <a href="mailto:jorgeserran@gmail.com" class="flex items-center hover:text-blue-600"><span class="mr-2">✉️</span> jorgeserran@gmail.com</a>
+                            <a href="tel:+56993063576" class="flex items-center hover:text-blue-600"><span class="mr-2">📞</span> +56 9 9306 3576</a>
+                            <span class="flex items-center"><span class="mr-2">📍</span> Santiago, Chile</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border rounded-lg p-5 text-center">
+                            <p class="text-3xl font-extrabold text-blue-600">5+</p>
+                            <p class="text-sm text-slate-600">años en TI</p>
+                        </div>
+                        <div class="bg-slate-50 border rounded-lg p-5 text-center">
+                            <p class="text-3xl font-extrabold text-blue-600">3</p>
+                            <p class="text-sm text-slate-600">sectores: finanzas, seguros y retail</p>
+                        </div>
+                        <div class="bg-slate-50 border rounded-lg p-5 text-center">
+                            <p class="text-lg font-bold text-slate-800">SFPC</p>
+                            <p class="text-sm text-slate-600">Scrum Foundation certificado</p>
+                        </div>
+                        <div class="bg-slate-50 border rounded-lg p-5 text-center">
+                            <p class="text-lg font-bold text-slate-800">ISTQB</p>
+                            <p class="text-sm text-slate-600">CTFL en proceso de certificación</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="competencias" class="mb-16 scroll-mt-24">
+        <section id="competencias" class="mb-20 scroll-mt-24">
             <h2 class="text-3xl font-bold text-center mb-2 text-slate-900">Competencias Técnicas</h2>
-            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">Esta sección visualiza mis áreas de fortaleza y las tecnologías específicas que manejo. El gráfico de radar ofrece un resumen rápido de mis habilidades clave, mientras que las tarjetas detallan las herramientas que utilizo en mi día a día para entregar resultados de alta calidad.</p>
-            <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <div class="chart-container">
-                            <canvas id="skillsChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-slate-50 p-4 rounded-lg border">
-                            <h4 class="font-bold text-slate-800 mb-2">Automatización y Testing</h4>
-                            <p class="text-sm text-slate-600">Selenium WebDriver, Cucumber, Jmeter, Postman</p>
-                        </div>
-                        <div class="bg-slate-50 p-4 rounded-lg border">
-                            <h4 class="font-bold text-slate-800 mb-2">CI/CD, Build y Versiones</h4>
-                            <p class="text-sm text-slate-600">Jenkins, Git, Maven, Gradle</p>
-                        </div>
-                        <div class="bg-slate-50 p-4 rounded-lg border">
-                            <h4 class="font-bold text-slate-800 mb-2">Bases de Datos y Lenguajes</h4>
-                            <p class="text-sm text-slate-600">Oracle, SQL Server, Java, SQL</p>
-                        </div>
-                        <div class="bg-slate-50 p-4 rounded-lg border">
-                            <h4 class="font-bold text-slate-800 mb-2">Gestión y Colaboración</h4>
-                            <p class="text-sm text-slate-600">Jira Software, Confluence, Metodologías Ágiles (Scrum)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <p class="text-center text-slate-600 mb-10 max-w-2xl mx-auto">Herramientas y prácticas que uso en el día a día para asegurar la calidad del software.</p>
+            <div id="skills-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
-        <section id="experiencia" class="mb-16 scroll-mt-24">
+        <section id="proyectos" class="mb-20 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-2 text-slate-900">Proyectos</h2>
+            <p class="text-center text-slate-600 mb-8 max-w-2xl mx-auto">Proyectos propios de automatización de pruebas, testing de APIs e inteligencia artificial aplicada a QA.</p>
+            <div id="project-filters" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+            <div id="projects-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <p class="text-center mt-8">
+                <a href="https://github.com/Joserva2020" target="_blank" rel="noopener" class="text-blue-600 font-semibold hover:underline">Ver todos mis repositorios en GitHub ↗</a>
+            </p>
+        </section>
+
+        <section id="experiencia" class="mb-20 scroll-mt-24">
             <h2 class="text-3xl font-bold text-center mb-2 text-slate-900">Experiencia Profesional</h2>
-            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">A continuación, se presenta mi trayectoria profesional en formato de línea de tiempo interactiva. Haga clic en cada cargo para expandir y ver los detalles de mis responsabilidades y logros en cada puesto, demostrando mi crecimiento y especialización en el área de QA.</p>
-            <div id="timeline-container" class="relative border-l-2 border-slate-300 ml-6">
-            </div>
+            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">Haz clic en cada cargo para ver el detalle de responsabilidades y herramientas.</p>
+            <div id="timeline-container" class="relative border-l-2 border-slate-300 ml-3 sm:ml-6 max-w-4xl"></div>
         </section>
 
-        <section id="educacion" class="scroll-mt-24">
+        <section id="educacion" class="mb-20 scroll-mt-24">
             <h2 class="text-3xl font-bold text-center mb-2 text-slate-900">Educación y Certificaciones</h2>
-            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">Mi formación académica y certificaciones profesionales son la base de mis conocimientos técnicos. Estos validan mi comprensión de las mejores prácticas de la industria, tanto en desarrollo de software como en metodologías ágiles.</p>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 text-center">
+            <p class="text-center text-slate-600 mb-10 max-w-2xl mx-auto">Formación académica y certificaciones que respaldan mis conocimientos en desarrollo de software, calidad y metodologías ágiles.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
                     <div class="text-4xl mb-3">🎓</div>
                     <h3 class="font-bold text-lg text-slate-800">Analista Programador</h3>
                     <p class="text-slate-600">Universidad Autónoma Inacap</p>
-                    <p class="text-sm text-slate-500">Titulado 2021</p>
+                    <p class="text-sm text-slate-500">2019 - 2021 · Titulado</p>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 text-center">
-                     <div class="text-4xl mb-3">📜</div>
-                    <h3 class="font-bold text-lg text-slate-800">Certificaciones Clave</h3>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                    <div class="text-4xl mb-3">🏛️</div>
+                    <h3 class="font-bold text-lg text-slate-800">Ingeniería en Ejecución en Software</h3>
+                    <p class="text-slate-600">Universidad Técnica Federico Santa María</p>
+                    <p class="text-sm text-slate-500">Continuidad de estudios · 3er semestre</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                    <div class="text-4xl mb-3">📜</div>
+                    <h3 class="font-bold text-lg text-slate-800">Certificaciones</h3>
                     <p class="text-slate-600">Scrum Foundation Professional Certificate (SFPC)</p>
-                    <p class="text-sm text-slate-500">Capacitaciones en ISTQB, Selenium, Jmeter, Postman, Jira</p>
+                    <p class="text-sm text-slate-500 mt-1">ISTQB Foundation Level: curso completado, certificación en proceso</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                    <div class="text-4xl mb-3">📚</div>
+                    <h3 class="font-bold text-lg text-slate-800">Capacitaciones</h3>
+                    <p class="text-sm text-slate-600">Selenium WebDriver, Cucumber, Maven, Gradle, Postman, JMeter, Jira Software, Desarrollo de Sistemas Impulsados por IA, Data Science, Excel Avanzado</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="scroll-mt-24">
+            <div class="bg-slate-800 text-white p-8 sm:p-12 rounded-xl shadow-lg text-center">
+                <h2 class="text-3xl font-bold mb-3">¿Conversamos?</h2>
+                <p class="text-slate-300 max-w-xl mx-auto mb-8">Estoy abierto a nuevas oportunidades en QA funcional y automatización. Escríbeme y te respondo a la brevedad.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="mailto:jorgeserran@gmail.com" class="px-5 py-2.5 rounded-lg bg-blue-600 font-semibold hover:bg-blue-500">✉️ jorgeserran@gmail.com</a>
+                    <a href="tel:+56993063576" class="px-5 py-2.5 rounded-lg bg-slate-700 font-semibold hover:bg-slate-600">📞 +56 9 9306 3576</a>
+                    <a href="https://github.com/Joserva2020" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-lg bg-slate-700 font-semibold hover:bg-slate-600">GitHub ↗</a>
+                    <a href="CV_Jorge_Serrano_Valencia.pdf" download class="px-5 py-2.5 rounded-lg bg-slate-700 font-semibold hover:bg-slate-600">⬇ CV en PDF</a>
                 </div>
             </div>
         </section>
 
     </main>
     <footer class="text-center py-6 bg-slate-100 border-t mt-12">
-        <p class="text-sm text-slate-500">Portafolio Interactivo de Jorge Serrano Valencia. Creado en 2026.</p>
+        <p class="text-sm text-slate-500">© <span id="year">2026</span> Jorge Serrano Valencia · Analista QA Funcional y Automatizador</p>
     </footer>
 
     <script>
+        const skillsData = [
+            { icon: '🧪', title: 'Testing Funcional', items: ['Planes y matrices de prueba', 'Pruebas funcionales', 'Regresión', 'Integración', 'Humo', 'UAT', 'Gestión de defectos'] },
+            { icon: '🤖', title: 'Automatización Web', items: ['Selenium WebDriver', 'Cucumber (BDD)', 'Playwright', 'Cypress', 'Page Object Model'] },
+            { icon: '🔌', title: 'APIs y Rendimiento', items: ['APIs REST', 'Postman', 'Karate DSL', 'JMeter'] },
+            { icon: '✨', title: 'IA aplicada a QA', items: ['Generación de pruebas con LLM', 'OpenAI', 'Google Gemini', 'Streamlit'] },
+            { icon: '💻', title: 'Lenguajes y Bases de Datos', items: ['Java', 'JavaScript', 'TypeScript', 'SQL', 'SQL Server', 'Oracle'] },
+            { icon: '⚙️', title: 'CI/CD y Gestión', items: ['Git', 'Jenkins', 'Maven', 'Gradle', 'Linux', 'Jira Software', 'Confluence', 'Scrum / Kanban'] },
+        ];
+
+        // Para agregar un proyecto, copia un bloque y completa sus campos.
+        // categories: 'automatizacion', 'api' y/o 'ia'. Deja demo vacío si no hay versión publicada.
+        const projectsData = [
+            {
+                title: 'Asistente de Automatización de Pruebas con IA',
+                categories: ['ia', 'automatizacion'],
+                description: 'App en Streamlit que convierte un Excel de casos de prueba en un proyecto de automatización Playwright (TypeScript o Python con pytest) listo para instalar, con Page Object Model, pipeline de Jenkins y GitHub Actions. Usa agentes de IA con OpenAI o Google Gemini.',
+                tags: ['Python', 'Streamlit', 'Playwright', 'OpenAI', 'Gemini', 'pytest', 'Jenkins'],
+                repo: 'https://github.com/Joserva2020/estructura_proyecto_automatizacion',
+                demo: ''
+            },
+            // {
+            //     title: 'Nombre del proyecto de API',
+            //     categories: ['api'],
+            //     description: 'Qué hace, qué se prueba y con qué herramientas.',
+            //     tags: ['Karate DSL', 'Postman', 'REST'],
+            //     repo: 'https://github.com/Joserva2020/...',
+            //     demo: ''
+            // },
+        ];
+
+        const categoryLabels = { automatizacion: 'Automatización', api: 'API', ia: 'IA' };
+        const categoryStyles = {
+            automatizacion: 'bg-blue-50 text-blue-700 border-blue-200',
+            api: 'bg-amber-50 text-amber-700 border-amber-200',
+            ia: 'bg-violet-50 text-violet-700 border-violet-200'
+        };
+
         const experienceData = [
+            {
+                role: 'Analista QA Funcional',
+                company: 'TicMoAI',
+                dates: 'Octubre 2026 - Actualidad',
+                current: true,
+                details: [
+                    'Participación en el ciclo de vida completo de nuevos productos y funcionalidades financieras, desde el levantamiento y refinamiento de requerimientos hasta su pase a producción.',
+                    'Diseño y ejecución de planes y casos de prueba para nuevos servicios de recaudación, botones de pago y pasarelas, asegurando el cumplimiento de los criterios de aceptación del negocio.',
+                    'Validación integral de procesos de conciliación, imputación y cuadratura entre cuentas contables y cartolas bancarias para lanzamientos de productos.'
+                ],
+                tools: ['Pruebas funcionales', 'Pasarelas de pago', 'Conciliación bancaria']
+            },
             {
                 role: 'Analista QA Funcional',
                 company: 'Confuturo',
                 dates: 'Diciembre 2024 - Agosto 2026',
                 details: [
-                    'Desarrollo de proyectos de automatización de pruebas utilizando Selenium WebDriver, Cucumber y herramientas de construcción como Gradle y Maven.',
-                    'Realización de pruebas funcionales manuales y automatizadas para garantizar la calidad y estabilidad del software.',
-                    'Diseño y creación de matrices de prueba para asegurar una cobertura completa de los requerimientos.',
-                    'Gestión integral del ciclo de vida de defectos (bugs), desde la identificación y documentación (evidencia) hasta el seguimiento y cierre final.'
-                ]
+                    'Aseguramiento del cumplimiento de los criterios de aceptación y propuesta de mejoras en el software.',
+                    'Desarrollo de planes de prueba exhaustivos y matrices de prueba, con foco en la cobertura total de los escenarios posibles.',
+                    'Implementación de pruebas automatizadas con Selenium WebDriver y Cucumber, gestionando los proyectos en repositorios Git.',
+                    'Certificación de APIs REST con Postman, asegurando que los servicios cumplen con los estándares y requisitos establecidos.',
+                    'Gestión integral del ciclo de vida de defectos en Jira Software, desde la identificación y evidencia hasta el cierre.'
+                ],
+                tools: ['Selenium', 'Cucumber', 'Git', 'Postman', 'Jira']
             },
             {
-                role: 'Analista QA Funcional y Automatizador',
-                company: 'MyM Asesoría (Cliente: Confuturo)',
+                role: 'Analista QA Automatizador',
+                company: 'M & M Asesoría (Cliente: Confuturo)',
                 dates: 'Agosto 2024 - Noviembre 2024',
                 details: [
-                    'Aseguramiento del cumplimiento de los criterios de aceptación y propuesta de mejoras.',
-                    'Monitoreo de procesos complejos y desarrollo de planes de prueba exhaustivos.',
-                    'Implementación de pruebas automatizadas utilizando Selenium y Jenkins.',
-                    'Acompañamiento al usuario final en el reporte, análisis y cierre de errores.'
-                ]
+                    'Ejecución de pruebas funcionales: humo, integración y regresión.',
+                    'Automatización de flujos de prueba en aplicaciones web con Selenium WebDriver, Cucumber, Maven y Gradle.',
+                    'Análisis y documentación de incidencias, incluyendo su reproducción y seguimiento hasta el cierre.',
+                    'Elaboración de data de prueba y validación de escenarios complejos.',
+                    'Revisión de soluciones implementadas por desarrollo y validación de correcciones.',
+                    'Acompañamiento al usuario final en el reporte, análisis y cierre de errores.',
+                    'Colaboración con desarrollo, producto y soporte para asegurar entregas de alta calidad.'
+                ],
+                tools: ['Selenium', 'Cucumber', 'Maven', 'Gradle', 'Jenkins']
             },
             {
                 role: 'Analista QA Pleno',
                 company: 'Sermaluc (Cliente: Walmart SSFF)',
-                dates: 'Febrero 2024 - Mayo 2024 (Proyecto de 4 meses)',
+                dates: 'Enero 2024 - Abril 2024 (Proyecto de 4 meses)',
                 details: [
-                    'Ejecución de pruebas funcionales, integrales, de aceptación (UAT) y de regresión.',
+                    'Ejecución de pruebas funcionales, integrales, de aceptación (UAT) y de regresión bajo metodología Scrum.',
                     'Generación de datos de prueba desde la base de datos Oracle para asegurar cobertura.',
-                    'Documentación de casos de prueba y seguimiento de errores bajo marco ágil (Scrum).'
-                ]
+                    'Documentación de pruebas y seguimiento de errores con Jira Software y Postman.'
+                ],
+                tools: ['Oracle', 'Jira', 'Postman', 'Scrum']
             },
             {
                 role: 'Analista QA Funcional',
-                company: 'MyM Asesoría (Cliente: Confuturo)',
-                dates: 'Nociembre 2021 - Noviembre 2023',
+                company: 'M & M Asesoría (Cliente: Confuturo)',
+                dates: 'Noviembre 2021 - Noviembre 2023',
                 details: [
                     'Planificación y ejecución de pruebas funcionales, de regresión y de aceptación.',
-                    'Colaboración con el equipo de desarrollo para diseñar pruebas efectivas.',
-                    'Análisis de resultados para identificar tendencias y mejorar la calidad del producto.',
-                    'Herramientas: JIRA Software, Postman, metodología SCRUM.'
-                ]
+                    'Colaboración directa con el equipo de desarrollo para diseñar pruebas efectivas.',
+                    'Análisis de resultados para identificar tendencias y mejorar la calidad del producto.'
+                ],
+                tools: ['Jira', 'Postman', 'Scrum']
             },
         ];
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const ctx = document.getElementById('skillsChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: ['Automatización', 'Testing Manual', 'Bases de Datos', 'CI/CD & DevOps', 'Gestión Ágil'],
-                    datasets: [{
-                        label: 'Nivel de Competencia',
-                        data: [90, 80, 75, 85, 95],
-                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
-                        borderColor: 'rgba(59, 130, 246, 1)',
-                        borderWidth: 2,
-                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: 'rgba(59, 130, 246, 1)'
-                    }]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    scales: {
-                        r: {
-                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
-                            pointLabels: { font: { size: 14 } },
-                            ticks: {
-                                backdropColor: 'transparent',
-                                color: 'rgba(0, 0, 0, 0.5)',
-                                stepSize: 20
-                            },
-                            suggestedMin: 0,
-                            suggestedMax: 100
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    if (context.parsed.r !== null) {
-                                        label += context.parsed.r + '%';
-                                    }
-                                    return label;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
+        function renderSkills() {
+            const container = document.getElementById('skills-container');
+            container.innerHTML = skillsData.map(skill => `
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><span class="text-2xl">${skill.icon}</span>${skill.title}</h3>
+                    <div class="flex flex-wrap gap-2">
+                        ${skill.items.map(item => `<span class="text-sm bg-slate-100 text-slate-700 rounded-md px-2.5 py-1">${item}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
 
+        function renderProjects(filter) {
+            const container = document.getElementById('projects-container');
+            const visible = projectsData.filter(p => filter === 'todos' || p.categories.includes(filter));
+            container.innerHTML = visible.map(project => `
+                <article class="bg-white rounded-xl shadow-lg border border-slate-200 p-6 flex flex-col">
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        ${project.categories.map(c => `<span class="text-xs font-semibold border rounded-full px-2.5 py-0.5 ${categoryStyles[c]}">${categoryLabels[c]}</span>`).join('')}
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">${project.title}</h3>
+                    <p class="text-sm text-slate-600 mb-4 flex-grow">${project.description}</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        ${project.tags.map(t => `<span class="text-xs bg-slate-100 text-slate-600 rounded px-2 py-0.5">${t}</span>`).join('')}
+                    </div>
+                    <div class="flex gap-3">
+                        ${project.repo ? `<a href="${project.repo}" target="_blank" rel="noopener" class="flex-1 text-center text-sm font-semibold px-4 py-2 rounded-lg bg-slate-800 text-white hover:bg-slate-700">Código ↗</a>` : ''}
+                        ${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener" class="flex-1 text-center text-sm font-semibold px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-500">Demo ↗</a>` : ''}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderProjectFilters() {
+            const filtersDiv = document.getElementById('project-filters');
+            const used = Object.keys(categoryLabels).filter(c => projectsData.some(p => p.categories.includes(c)));
+            const filters = ['todos', ...used];
+            filtersDiv.innerHTML = filters.map(f => `
+                <button data-filter="${f}" class="filter-btn text-sm font-semibold px-4 py-2 rounded-full border border-slate-300 hover:bg-slate-100">
+                    ${f === 'todos' ? 'Todos' : categoryLabels[f]}
+                </button>
+            `).join('');
+            const setActive = (filter) => {
+                filtersDiv.querySelectorAll('.filter-btn').forEach(btn => {
+                    const active = btn.dataset.filter === filter;
+                    btn.classList.toggle('bg-slate-800', active);
+                    btn.classList.toggle('text-white', active);
+                    btn.classList.toggle('border-slate-800', active);
+                    btn.classList.toggle('hover:bg-slate-100', !active);
+                    btn.setAttribute('aria-pressed', active);
+                });
+                renderProjects(filter);
+            };
+            filtersDiv.addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-btn');
+                if (btn) setActive(btn.dataset.filter);
+            });
+            setActive('todos');
+        }
+
+        function renderTimeline() {
             const timelineContainer = document.getElementById('timeline-container');
             experienceData.forEach((job, index) => {
                 const itemDiv = document.createElement('div');
-                itemDiv.className = 'mb-8 ml-12 cursor-pointer';
+                itemDiv.className = 'relative mb-6 ml-8 sm:ml-12';
 
                 const pointDiv = document.createElement('div');
-                pointDiv.className = 'absolute w-6 h-6 bg-slate-200 rounded-full -left-3 border-4 border-white';
+                pointDiv.className = job.current
+                    ? 'absolute w-6 h-6 bg-blue-600 rounded-full -left-[45px] sm:-left-[61px] top-5 border-4 border-white ring-4 ring-blue-100'
+                    : 'absolute w-6 h-6 bg-slate-300 rounded-full -left-[45px] sm:-left-[61px] top-5 border-4 border-white';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow border border-slate-200';
+
+                const button = document.createElement('button');
+                button.className = 'w-full text-left p-5 flex items-start justify-between gap-4';
+                button.setAttribute('aria-expanded', 'false');
+                button.setAttribute('aria-controls', `timeline-content-${index}`);
+
+                const headerDiv = document.createElement('div');
 
                 const timeP = document.createElement('p');
                 timeP.className = 'text-sm font-medium text-blue-600';
@@ -267,40 +389,98 @@
                 const roleH3 = document.createElement('h3');
                 roleH3.className = 'text-lg font-semibold text-slate-900';
                 roleH3.textContent = job.role;
-                
+
                 const companyP = document.createElement('p');
-                companyP.className = 'text-md text-slate-700 mb-2';
+                companyP.className = 'text-md text-slate-700';
                 companyP.textContent = job.company;
-                
+
+                headerDiv.append(timeP, roleH3, companyP);
+
+                const chevron = document.createElement('span');
+                chevron.className = 'timeline-chevron text-slate-400 text-xl mt-1';
+                chevron.textContent = '⌄';
+
+                button.append(headerDiv, chevron);
+
                 const contentDiv = document.createElement('div');
                 contentDiv.id = `timeline-content-${index}`;
                 contentDiv.className = 'timeline-item-content';
 
+                const innerDiv = document.createElement('div');
+                const bodyDiv = document.createElement('div');
+                bodyDiv.className = 'px-5 pb-5';
+
                 const detailsUl = document.createElement('ul');
-                detailsUl.className = 'list-disc list-inside space-y-1 text-slate-600 text-sm';
+                detailsUl.className = 'list-disc pl-5 space-y-1.5 text-slate-600 text-sm mb-4';
                 job.details.forEach(detail => {
                     const li = document.createElement('li');
                     li.textContent = detail;
                     detailsUl.appendChild(li);
                 });
 
-                contentDiv.appendChild(detailsUl);
+                const toolsDiv = document.createElement('div');
+                toolsDiv.className = 'flex flex-wrap gap-1.5';
+                job.tools.forEach(tool => {
+                    const span = document.createElement('span');
+                    span.className = 'text-xs bg-blue-50 text-blue-700 rounded px-2 py-0.5';
+                    span.textContent = tool;
+                    toolsDiv.appendChild(span);
+                });
 
-                itemDiv.appendChild(pointDiv);
-                itemDiv.appendChild(timeP);
-                itemDiv.appendChild(roleH3);
-                itemDiv.appendChild(companyP);
-                itemDiv.appendChild(contentDiv);
-                
-                itemDiv.addEventListener('click', () => {
-                    document.querySelectorAll('.timeline-item-content').forEach((el, i) => {
-                        if(i !== index) el.classList.remove('open');
-                    });
-                    contentDiv.classList.toggle('open');
+                bodyDiv.append(detailsUl, toolsDiv);
+                innerDiv.appendChild(bodyDiv);
+                contentDiv.appendChild(innerDiv);
+
+                card.append(button, contentDiv);
+                itemDiv.append(pointDiv, card);
+
+                button.addEventListener('click', () => {
+                    const willOpen = !contentDiv.classList.contains('open');
+                    timelineContainer.querySelectorAll('.timeline-item-content').forEach(el => el.classList.remove('open'));
+                    timelineContainer.querySelectorAll('button[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+                    if (willOpen) {
+                        contentDiv.classList.add('open');
+                        button.setAttribute('aria-expanded', 'true');
+                    }
                 });
 
                 timelineContainer.appendChild(itemDiv);
+
+                // El cargo actual se muestra abierto para que se lea sin hacer clic
+                if (index === 0) button.click();
             });
+        }
+
+        function setupNavigation() {
+            const toggle = document.getElementById('menu-toggle');
+            const menu = document.getElementById('mobile-menu');
+            toggle.addEventListener('click', () => {
+                const open = menu.classList.toggle('hidden') === false;
+                toggle.setAttribute('aria-expanded', open);
+            });
+            menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                toggle.setAttribute('aria-expanded', 'false');
+            }));
+
+            // Resalta en el menú la sección visible
+            const links = document.querySelectorAll('.nav-link');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+                    }
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            document.querySelectorAll('main section[id]').forEach(s => observer.observe(s));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            renderSkills();
+            renderProjectFilters();
+            renderTimeline();
+            setupNavigation();
         });
     </script>
 </body>
